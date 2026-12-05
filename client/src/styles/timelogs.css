@@ -1,0 +1,438 @@
+/* ==========================================================================
+   TIME LOGS MANAGEMENT STYLESHEET
+   Clean, modern timesheet and work tracking UI
+   ========================================================================== */
+
+:root {
+  --primary-purple: #452d73;
+  --primary-purple-hover: #36225b;
+  --primary-purple-light: #f5f0fc;
+  
+  --tl-card-bg: #ffffff;
+  --tl-border: #e2e8f0;
+  --tl-border-light: #f1f5f9;
+  --tl-text-dark: #1e293b;
+  --tl-text-muted: #64748b;
+  
+  --tl-success: #10b981;
+  --tl-success-bg: #ecfdf5;
+  --tl-warning: #f59e0b;
+  --tl-warning-bg: #fffbeb;
+  --tl-blue: #3b82f6;
+  --tl-blue-bg: #eff6ff;
+  --tl-purple-bg: #faf5ff;
+}
+
+.timelogs-container {
+  width: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--tl-text-dark);
+}
+
+/* 1. Header & Intro */
+.tl-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.tl-header-left h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary-purple);
+  margin-bottom: 4px;
+}
+
+.tl-header-left p {
+  font-size: 13.5px;
+  color: var(--tl-text-muted);
+}
+
+.tl-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 2. Top Stats Overview Grid */
+.tl-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tl-stat-card {
+  background: #ffffff;
+  border: 1px solid var(--tl-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tl-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.tl-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.tl-stat-icon.purple { background: var(--primary-purple-light); color: var(--primary-purple); }
+.tl-stat-icon.green  { background: var(--tl-success-bg); color: var(--tl-success); }
+.tl-stat-icon.amber  { background: var(--tl-warning-bg); color: var(--tl-warning); }
+.tl-stat-icon.blue   { background: var(--tl-blue-bg); color: var(--tl-blue); }
+
+.tl-stat-info .stat-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--tl-text-dark);
+  line-height: 1.1;
+  margin-bottom: 3px;
+}
+
+.tl-stat-info .stat-lbl {
+  font-size: 13px;
+  color: var(--tl-text-muted);
+  font-weight: 500;
+}
+
+.tl-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.tl-progress-fill {
+  height: 100%;
+  background: #452d73;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+/* 3. Weekly Hours Chart & Visual Breakdown */
+.tl-chart-card {
+  background: #fafafc;
+  border: 1px solid var(--tl-border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 26px;
+}
+
+.tl-chart-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tl-text-dark);
+  margin-bottom: 18px;
+}
+
+.tl-chart-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  align-items: flex-end;
+  height: 140px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+  position: relative;
+}
+
+.tl-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.tl-bar-fill {
+  width: 28px;
+  background: #d8b4fe;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 6px;
+  position: relative;
+  cursor: pointer;
+}
+
+.tl-bar-fill:hover {
+  background: #452d73;
+}
+
+.tl-bar-fill.target-met {
+  background: #452d73;
+}
+
+.tl-bar-fill.today-bar {
+  background: #10b981;
+}
+
+.tl-bar-val {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.tl-bar-day {
+  position: absolute;
+  bottom: -22px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tl-text-muted);
+}
+
+/* 4. Manual Time Log Form */
+.tl-form-card {
+  background: #ffffff;
+  border: 1px solid var(--tl-border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 26px;
+}
+
+.tl-form-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-purple);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tl-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.tl-input-group label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+.tl-input-group input,
+.tl-input-group select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--tl-text-dark);
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.tl-input-group input:focus,
+.tl-input-group select:focus {
+  border-color: var(--primary-purple);
+  box-shadow: 0 0 0 3px rgba(69, 45, 115, 0.12);
+}
+
+.tl-submit-btn {
+  background: var(--primary-purple);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  height: 40px;
+}
+
+.tl-submit-btn:hover {
+  background: var(--primary-purple-hover);
+  transform: translateY(-1px);
+}
+
+/* 5. Toolbar & Filter Controls */
+.tl-table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.tl-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tl-search {
+  padding: 8px 14px;
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  font-size: 13.5px;
+  outline: none;
+  min-width: 200px;
+}
+
+.tl-select-filter {
+  padding: 8px 12px;
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  font-size: 13.5px;
+  outline: none;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tl-btn-export {
+  background: #fff;
+  border: 1px solid var(--tl-border);
+  color: #334155;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.tl-btn-export:hover {
+  background: #f8fafc;
+  color: var(--primary-purple);
+}
+
+/* 6. Time Logs Data Table */
+.tl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--tl-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tl-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tl-data-table th {
+  background: #f8fafc;
+  padding: 13px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tl-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--tl-border);
+  white-space: nowrap;
+}
+
+.tl-data-table td {
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--tl-text-dark);
+  border-bottom: 1px solid var(--tl-border-light);
+  vertical-align: middle;
+}
+
+.tl-data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tl-data-table tr:hover td {
+  background: #faf5ff;
+}
+
+/* Category Badges */
+.cat-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.cat-dev     { background: #e0f2fe; color: #0284c7; }
+.cat-design  { background: #f3e8ff; color: #7e22ce; }
+.cat-meeting { background: #fef3c7; color: #d97706; }
+.cat-review  { background: #dcfce7; color: #15803d; }
+.cat-qa      { background: #fee2e2; color: #dc2626; }
+.cat-other   { background: #f1f5f9; color: #475569; }
+
+/* Status Badges */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.status-pill.billable { background: #dcfce7; color: #15803d; }
+.status-pill.non-billable { background: #f1f5f9; color: #64748b; }
+
+/* Actions */
+.tl-btn-del {
+  background: transparent;
+  border: 1px solid #fecaca;
+  color: #ef4444;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tl-btn-del:hover {
+  background: #fee2e2;
+}
+
+/* Empty state */
+.tl-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--tl-text-muted);
+}

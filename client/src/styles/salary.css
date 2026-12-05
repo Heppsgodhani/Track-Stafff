@@ -1,0 +1,863 @@
+/* ==========================================================================
+   SALARY MANAGEMENT STYLESHEET (salary.css)
+   Enterprise-grade Payroll, Salary Structure, Payslip & Compensation UI
+   ========================================================================== */
+
+:root {
+  --sal-primary: #452d73;
+  --sal-primary-hover: #36225b;
+  --sal-primary-light: #f5f0fc;
+  
+  --sal-card-bg: #ffffff;
+  --sal-border: #e2e8f0;
+  --sal-border-light: #f1f5f9;
+  --sal-text-dark: #1e293b;
+  --sal-text-muted: #64748b;
+  
+  --sal-success: #10b981;
+  --sal-success-bg: #ecfdf5;
+  --sal-warning: #f59e0b;
+  --sal-warning-bg: #fffbeb;
+  --sal-danger: #ef4444;
+  --sal-danger-bg: #fef2f2;
+  --sal-blue: #3b82f6;
+  --sal-blue-bg: #eff6ff;
+  --sal-purple-bg: #faf5ff;
+}
+
+.salary-container {
+  width: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--sal-text-dark);
+}
+
+/* 1. Header & Actions */
+.sal-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.sal-header-left h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sal-primary);
+  margin-bottom: 4px;
+}
+
+.sal-header-left p {
+  font-size: 13.5px;
+  color: var(--sal-text-muted);
+}
+
+.sal-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* 2. Top Stats Overview Grid */
+.sal-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sal-stat-card {
+  background: #ffffff;
+  border: 1px solid var(--sal-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sal-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+.sal-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.sal-stat-icon.purple { background: var(--sal-primary-light); color: var(--sal-primary); }
+.sal-stat-icon.green { background: var(--sal-success-bg); color: var(--sal-success); }
+.sal-stat-icon.amber { background: var(--sal-warning-bg); color: var(--sal-warning); }
+.sal-stat-icon.blue { background: var(--sal-blue-bg); color: var(--sal-blue); }
+.sal-stat-icon.rose { background: var(--sal-danger-bg); color: var(--sal-danger); }
+
+.sal-stat-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sal-stat-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sal-text-dark);
+  line-height: 1.2;
+}
+
+.sal-stat-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--sal-text-muted);
+  margin-top: 3px;
+}
+
+/* 3. Department Payroll Distribution Widget */
+.sal-dept-budget-card {
+  background: #f8fafc;
+  border: 1px solid var(--sal-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+
+.sal-dept-budget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.sal-dept-budget-header h4 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--sal-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sal-dept-budget-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sal-dept-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sal-dept-bar-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.sal-dept-bar-track {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sal-dept-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.sal-dept-bar-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+  width: 110px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* 4. Filter Toolbar */
+.sal-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid var(--sal-border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+.sal-toolbar-left, .sal-toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sal-search-wrap {
+  position: relative;
+  min-width: 240px;
+}
+
+.sal-search-wrap input {
+  width: 100%;
+  padding: 9px 12px 9px 36px;
+  font-size: 14px;
+  border: 1px solid var(--sal-border);
+  border-radius: 8px;
+  outline: none;
+  background: #f8fafc;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sal-search-wrap input:focus {
+  border-color: var(--sal-primary);
+  background: #ffffff;
+}
+
+.sal-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.sal-select {
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sal-text-dark);
+  background: #f8fafc;
+  border: 1px solid var(--sal-border);
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+.sal-select:focus {
+  border-color: var(--sal-primary);
+  background: #fff;
+}
+
+/* Buttons */
+.sal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.sal-btn-primary {
+  background: var(--sal-primary);
+  color: #ffffff;
+}
+
+.sal-btn-primary:hover {
+  background: var(--sal-primary-hover);
+  transform: translateY(-1px);
+}
+
+.sal-btn-success {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.sal-btn-success:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.sal-btn-outline {
+  background: #ffffff;
+  color: #334155;
+  border-color: var(--sal-border);
+}
+
+.sal-btn-outline:hover {
+  background: #f1f5f9;
+  color: var(--sal-text-dark);
+}
+
+.sal-btn-sm {
+  padding: 6px 10px;
+  font-size: 12.5px;
+  border-radius: 6px;
+}
+
+/* 5. Salary Table */
+.sal-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sal-border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.sal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+  min-width: 980px;
+}
+
+.sal-table th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--sal-border);
+  white-space: nowrap;
+}
+
+.sal-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.sal-table tr:hover td {
+  background: #fafafc;
+}
+
+/* Table Elements */
+.sal-emp-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sal-emp-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.sal-emp-avatar-initials {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.sal-emp-name {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.sal-emp-meta {
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  gap: 6px;
+}
+
+.sal-dept-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.sal-money-bold {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: 0.2px;
+}
+
+.sal-money-net {
+  color: #059669;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sal-money-sub {
+  font-size: 11px;
+  color: #64748b;
+  display: block;
+  margin-top: 2px;
+}
+
+.sal-deduction-text {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* Status Badges */
+.sal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sal-badge.paid {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.sal-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.sal-badge.processing {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.sal-badge.hold {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.sal-badge::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sal-actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.sal-act-btn {
+  background: none;
+  border: 1px solid #e2e8f0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #475569;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.sal-act-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.sal-act-btn.print:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.sal-act-btn.edit:hover {
+  background: #f5f0fc;
+  color: var(--sal-primary);
+  border-color: #d8b4fe;
+}
+
+.sal-act-btn.delete:hover {
+  background: #fef2f2;
+  color: #ef4444;
+  border-color: #fecaca;
+}
+
+/* Empty State */
+.sal-empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #64748b;
+}
+
+.sal-empty-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.sal-empty-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+/* Modal Form Styles */
+.sal-modal-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 640px) {
+  .sal-modal-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sal-form-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--sal-primary);
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--sal-primary-light);
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sal-calc-card {
+  background: #f8fafc;
+  border: 1px solid var(--sal-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sal-calc-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.sal-calc-item .lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.sal-calc-item .val {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.sal-calc-item.highlight .val {
+  color: #059669;
+  font-size: 21px;
+}
+
+/* ==========================================================================
+   AUTHENTIC CORPORATE PAYSLIP MODAL
+   ========================================================================== */
+.payslip-modal-card {
+  max-width: 820px !important;
+  width: 95% !important;
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.payslip-sheet {
+  background: #ffffff;
+  padding: 30px 36px;
+  color: #1e293b;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.45;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.payslip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #452d73;
+  margin-bottom: 20px;
+}
+
+.payslip-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.payslip-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  padding: 4px;
+  object-fit: contain;
+}
+
+.payslip-company-info h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #452d73;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.payslip-company-info p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+.payslip-title-block {
+  text-align: right;
+}
+
+.payslip-badge {
+  display: inline-block;
+  background: #452d73;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.payslip-period {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 6px;
+}
+
+.payslip-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  background: #f8fafc;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 22px;
+}
+
+.payslip-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  padding: 3px 0;
+}
+
+.payslip-meta-label {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.payslip-meta-value {
+  color: #0f172a;
+  font-weight: 600;
+  text-align: right;
+}
+
+.payslip-tables-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.payslip-breakdown-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.payslip-breakdown-table th {
+  background: #f1f5f9;
+  padding: 9px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.payslip-breakdown-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+}
+
+.payslip-breakdown-table tr.total-row td {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+  border-top: 1px solid #cbd5e1;
+  border-bottom: none;
+}
+
+.payslip-net-box {
+  background: #ecfdf5;
+  border: 2px solid #a7f3d0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.payslip-net-box .label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #065f46;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.payslip-net-box .words {
+  font-size: 12px;
+  color: #047857;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.payslip-net-box .amount {
+  font-size: 26px;
+  font-weight: 800;
+  color: #065f46;
+}
+
+.payslip-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.payslip-disclaimer {
+  font-size: 11px;
+  color: #94a3b8;
+  max-width: 440px;
+}
+
+.payslip-signatory {
+  text-align: center;
+}
+
+.payslip-signature-line {
+  width: 160px;
+  border-top: 1px solid #475569;
+  margin-bottom: 6px;
+}
+
+.payslip-signatory-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.payslip-signatory-title {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   PRINT MEDIA QUERY (Printing Payslip Only)
+   ========================================================================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  #salaryPayslipModal, #salaryPayslipModal * {
+    visibility: visible;
+  }
+
+  #salaryPayslipModal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff !important;
+  }
+
+  .payslip-modal-card {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .modal-header, .modal-footer, .modal-close-btn {
+    display: none !important;
+  }
+
+  .payslip-sheet {
+    border: none !important;
+    padding: 0 !important;
+  }
+}

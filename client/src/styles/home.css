@@ -1,0 +1,217 @@
+/* Home Landing Page Styles (converted from styles.css) */
+.home-page {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background: #f3f5f5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.home-page img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.home-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Navigation */
+.home-nav {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+
+.home-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.home-logo-img {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.home-logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #1a1a1a;
+}
+
+.home-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  list-style: none;
+}
+
+.home-nav-links a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.home-nav-links a:hover {
+  color: #000;
+}
+
+.home-btn-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.home-nav-links a.home-btn-box {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  background: #000000;
+  color: #ffffff;
+  font-weight: 500;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.home-nav-links a.home-btn-box:hover {
+  background: #222222;
+  border-color: #222222;
+  color: #ffffff;
+}
+
+/* Sections */
+.home-section {
+  padding: 4rem 0;
+  scroll-margin-top: 80px;
+}
+
+.home-section-alt {
+  background: #f8f8f8;
+}
+
+.home-section h2 {
+  font-size: 1.9rem;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+}
+
+.home-section p {
+  color: #444;
+}
+
+.home-about-wrap {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.home-about-wrap h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.home-about-wrap img {
+  width: 100%;
+  max-width: 450px;
+  justify-self: center;
+}
+
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.home-feature {
+  background: rgb(238, 236, 236);
+  padding: 1.75rem;
+  border-radius: 12px;
+  border: 1px solid #eae6e6;
+}
+
+.home-feature h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.home-feature p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.home-footer {
+  padding: 2rem 0;
+  border-top: 1px solid #eee;
+  text-align: center;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .home-about-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .home-about-wrap img {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-nav-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .home-logo-img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .home-logo {
+    font-size: 1.25rem;
+  }
+
+  .home-nav-links {
+    justify-content: center;
+    gap: 0.4rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .home-btn-group {
+    justify-content: center;
+  }
+
+  .home-section {
+    padding: 2.5rem 0;
+  }
+
+  .home-section h2 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,500 @@
+/* Admin Dashboard Stylesheet (admin-dashboard.css) */
+.admin-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 8px;
+}
+
+.admin-dash .ad-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.admin-dash .ad-quick-btn {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  font-family: inherit;
+}
+
+.admin-dash .ad-quick-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.admin-dash .ad-quick-btn.primary {
+  background: #ffffff;
+  color: #2a184d;
+  border-color: #ffffff;
+}
+
+.admin-dash .ad-quick-btn.primary:hover {
+  background: #f1f5f9;
+}
+
+.admin-dash .ad-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.45);
+  color: #d1fae5;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.admin-dash .ad-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-dash .ad-main-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.admin-dash .ad-panel {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 22px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+}
+
+.admin-dash .ad-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-dash .ad-panel-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e1b4b;
+  margin: 0;
+}
+
+.admin-dash .ad-panel-link {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.admin-dash .ad-panel-link:hover {
+  background: #eef2ff;
+}
+
+.admin-dash .ad-leave-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-dash .ad-leave-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.admin-dash .ad-leave-meta {
+  min-width: 0;
+}
+
+.admin-dash .ad-leave-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 3px;
+}
+
+.admin-dash .ad-leave-sub {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.admin-dash .ad-leave-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.admin-dash .ad-act-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.admin-dash .ad-act-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.admin-dash .ad-act-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-dash .ad-act-btn.approve {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.admin-dash .ad-act-btn.reject {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.admin-dash .ad-dept-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-dash .ad-dept-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-dash .ad-dept-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.admin-dash .ad-dept-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.admin-dash .ad-dept-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #452d73 0%, #4f46e5 100%);
+}
+
+.admin-dash .ad-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-dash .ad-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  font-size: 13.5px;
+}
+
+.admin-dash .ad-mini-title {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.admin-dash .ad-mini-sub {
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.admin-dash .ad-empty {
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.admin-dash .ad-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Live Employee Calendar Extensions */
+.admin-dash .ad-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.admin-dash .ad-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.admin-dash .ad-emp-select {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e1b4b;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-dash .ad-cal-cell {
+  min-height: 112px;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.admin-dash .ad-cal-cell.has-logs {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-color: #cbd5e1;
+}
+
+.admin-dash .ad-cal-cell.has-live {
+  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+  border-color: #6ee7b7;
+}
+
+.admin-dash .ad-day-count {
+  font-size: 10px;
+  font-weight: 700;
+  color: #4f46e5;
+  background: #eef2ff;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.admin-dash .ad-cell-emp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.admin-dash .ad-emp-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.admin-dash .ad-emp-chip.is-working {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.admin-dash .ad-emp-chip.is-break {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-dash .ad-emp-chip.is-logged {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.admin-dash .ad-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-dash .ad-chip-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.admin-dash .ad-emp-more {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  padding-left: 2px;
+}
+
+.admin-dash .ad-day-inspector {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.admin-dash .ad-day-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.admin-dash .ad-insp-kicker {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.admin-dash .ad-insp-date {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e1b4b;
+  margin: 2px 0 0;
+}
+
+.admin-dash .ad-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-dash .ad-timing-table {
+  margin-top: 0;
+  font-size: 13.5px;
+}
+
+.admin-dash .ad-emp-cell-name {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.admin-dash .ad-emp-cell-email {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.admin-dash .ad-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-dash .ad-status-badge.working {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.admin-dash .ad-status-badge.break {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-dash .ad-status-badge.logged {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.admin-dash .ad-status-badge.offline {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.admin-dash .ad-mono-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin-dash .ad-mono-time.work {
+  color: #047857;
+}
+
+.admin-dash .ad-mono-time.brk {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.admin-dash .ad-sync-cell {
+  font-size: 12.5px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .admin-dash .ad-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-dash .ad-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-dash .ad-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-dash .ad-leave-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .admin-dash .ad-cal-cell {
+    min-height: 82px;
+    padding: 5px 4px;
+  }
+  .admin-dash .ad-emp-chip {
+    font-size: 9.5px;
+    padding: 1px 4px;
+  }
+}
